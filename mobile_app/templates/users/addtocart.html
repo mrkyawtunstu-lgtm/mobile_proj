@@ -1,0 +1,67 @@
+{% extends 'users/components/base.html' %}
+
+{% block title %} AddToCart {% endblock %}
+
+{% block body %}
+
+<div class="cart-body">
+
+    <div class="cart-container">
+
+        <!-- Top summary -->
+        <div class="cart-summary">
+            <a href="{% url 'shop' %}" class="continue-link">← Continue Shopping</a>
+            <div>Total: {{ total }}ks</div>
+        </div>
+
+        <!-- Cart Table -->
+        <div class="cart-box">
+
+            <table>
+                <thead>
+                    <tr class="cart-header">
+                        <th>Item</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in items %}
+                    <tr class="cart-row">
+
+                        <td class="cart-img">
+                            <img src="{{ item.product.main_image.url }}" alt="">
+                        </td>
+
+                        <td class="cart-name">
+                            {{ item.product.title }}
+                        </td>
+
+                        <td class="cart-price">
+                            {{ item.product.price }}
+                        </td>
+
+                        <td class="cart-qty">
+                            <a href="{% url 'decrease_quantity' item.id %}" class="qty-decrease">−</a>
+                            <span class="qty-number">{{ item.quantity }}</span>
+                            <a href="{% url 'increase_quantity' item.id %}" class="qty-increase">+</a>
+                        </td>
+
+                        <td class="cart-total">
+                            {{ item.get_total }}ks
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

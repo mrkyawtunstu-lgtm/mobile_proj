@@ -1,0 +1,30 @@
+{% extends 'users/components/base.html' %}
+
+{% block title %} Sign Up {% endblock %}
+
+{% block body %}
+<div class="register-page">
+    <div class="register-container">
+        <h1 class="register-header">Register Form</h1>
+
+        <form class="register" method="POST">
+            {% csrf_token %}
+
+            <div class="register-form">
+                <input class="register-input" name="email" type="email" placeholder="Email" required>
+                <input class="register-input" name="username" type="text" placeholder="Username" required>
+            </div>
+            <div class="pwd">
+                <input class="pass" name="password" type="password" placeholder="Password" required>
+                <input class="pass" name="confirm_password" type="password" placeholder="Confirm password" required>
+            </div>
+
+
+            <div>
+                <button onclick="window.location.href = '{% url 'login' %}' " class="create-account" type="submit">Create account</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+{% endblock %}

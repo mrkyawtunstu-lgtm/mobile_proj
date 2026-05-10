@@ -1,0 +1,81 @@
+{% extends 'users/components/base.html' %}
+
+{% block title %} MOBILES {% endblock %}
+
+{% block body %}
+{% load humanize %}
+{% include 'users/components/navbar.html' %}
+
+{% if request.user.is_staff %}
+<a href="{% url 'product_list' %}" class="dashboard-btn">
+    Go to Dashboard
+</a>
+{% endif %}
+
+<!-- You need to be staff(admin) to access the dashboard where you can CRUD the items,I don't know how to choose specific users to give permission -->
+
+<section class="category-section">
+    <h2 class="category-title">Categories</h2>
+
+    <div class="category-grid">
+        {% for category in categories %}
+        <a href="{% url 'shop_by_category' category.id %}" class="category-item">
+            <img class="cate_img" src="{{ category.image.url }}" alt="{{category.name}}">
+            <span>{{category.name}}</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="shop-toolbar">
+    <form method="get">
+        <label for="sort">Sort by:</label>
+        <select name="sort" onchange="this.form.submit()">
+            <option value="" {% if not request.GET.sort %}selected{% endif %}>Search by category</option>  <!-- it can have template syntax error if you do control s -->
+            <option value="latest" {% if request.GET.sort == 'latest' %}selected{% endif %}>Latest</option>
+            <option value="price_low" {% if request.GET.sort == 'price_low' %}selected{% endif %}>
+                Price: Low → High
+            </option>
+            <option value="price_high" {% if request.GET.sort == 'price_high' %}selected{% endif %}>
+                Price: High → Low
+            </option>
+        </select>
+
+    </form>
+
+    {% if category_id %}
+    <a href="{% url 'shop' %}" class="show-all-btn">
+        Show all products
+    </a>
+    {% endif %}
+</div>
+
+
+<div class="shop-container">
+
+
+
+    <div class="product-container">
+        {% for post in posts %}
+        <div class="product-item">
+            <a href="{% url 'product_detail' post.id %}">
+                <div class="product-image">
+                    <img src="{% if post.main_image %}{{post.main_image.url}}{% endif %}" class="product-img">
+                </div>
+            </a>
+
+            <div class="product-data">
+                <h2 class="product-name">{{ post.title }}</h2>
+                <p class="product-price">
+                    <span>{{ post.price|intcomma }}</span> Ks
+                </p>
+            </div>
+        </div>
+        {% empty %}
+        <p style="text-align:center; font-size:18px; padding:20px;">
+            No products have been found
+        </p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

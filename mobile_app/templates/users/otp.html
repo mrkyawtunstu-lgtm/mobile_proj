@@ -1,0 +1,55 @@
+{% extends 'users/components/base.html' %}
+
+{% block title %} OTP Verification {% endblock %}
+
+{% block body %}
+
+<div class="otp-page">
+
+    <div class="otp-card">
+        <h2>🔐 Verify OTP</h2>
+        <p class="subtitle">Enter the 6-digit code sent to your email</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="otp-inputs">
+                <input type="text" maxlength="1" name="otp1" required>
+                <input type="text" maxlength="1" name="otp2" required>
+                <input type="text" maxlength="1" name="otp3" required>
+                <input type="text" maxlength="1" name="otp4" required>
+                <input type="text" maxlength="1" name="otp5" required>
+                <input type="text" maxlength="1" name="otp6" required>
+            </div>
+
+            <button type="submit" class="btn-verify">
+                Verify Code
+            </button>
+        </form>
+
+        <div class="resend">
+            <p>Didn't receive code? <a href="#">Resend</a></p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const inputs = document.querySelectorAll(".otp-inputs input");
+
+    inputs.forEach((input, index) => {
+        input.addEventListener("input", () => {
+            if (input.value.length === 1 && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+        });
+
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Backspace" && !input.value && index > 0) {
+                inputs[index - 1].focus();
+            }
+        });
+    });
+</script>
+
+{% endblock %}

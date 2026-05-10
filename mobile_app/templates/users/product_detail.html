@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Product Detail Page</title>
+    <link rel="stylesheet" href="{% static 'mobile_app/css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="product-page">
+
+
+        <!-- Main content -->
+        <div class="product-main">
+
+            <!-- LEFT: Images -->
+            <div class="product-left">
+                <div class="main-image">
+                    <img id="mainProductImage" src="{{product.main_image.url}}" alt="product.title">
+                </div>
+
+                <div class="thumbnail-row">
+                    {% if product.main_image %}
+                    <img src="{{product.main_image.url}}" onclick="changeImage(this)">
+                    {% endif %}
+
+                    {% if product.image2 %}
+                    <img src="{{product.image2.url}}" onclick="changeImage(this)">
+                    {% endif %}
+
+                    {% if product.image3 %}
+                    <img src="{{product.image3.url}}" onclick="changeImage(this)">
+                    {% endif %}
+
+                    {% if product.image4 %}
+                    <img src="{{product.image4.url}}" onclick="changeImage(this)">
+                    {% endif %}
+
+                    {% if product.image5 %}
+                    <img src="{{product.image5.url}}" onclick="changeImage(this)">
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- RIGHT: Product info -->
+            <div class="product-right">
+
+                <h1 class="product-title">
+                   {{ product.title }}
+                </h1>
+
+                <h5 class="product-meta">{{ product.description }}</h5>
+
+
+                <div class="price">{{ product.price }}</div>
+
+
+                <div class="purchase-row">
+
+                    <form action="{% url 'create_cart' product.id %}" method="POST">
+                        {% csrf_token %}
+                        <button type="submit" class="add-cart">Add to cart</button>
+                    </form>
+                    <a href="https://t.me/Kyaw_TunAung" target="_blank">
+                        <button class="buy-now">Contact</button>
+                    </a>
+
+
+                </div>
+
+
+
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function changeImage(thumbnail) {
+            const mainImage = document.getElementById("mainProductImage");
+            mainImage.src = thumbnail.src;
+        }
+    </script>
+</body>
+
+</html>

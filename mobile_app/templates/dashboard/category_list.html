@@ -1,0 +1,161 @@
+{% extends 'dashboard/components/base.html' %}
+{% load static %}
+{% block title %}Dashboard | Categories {% endblock %}
+
+{% block body %}
+
+<body class="category_list_body">
+
+    <div class="dashboard-container">
+
+        <!-- Header -->
+        <div class="page-header">
+
+
+            <h2 class="page-title">Categories List</h2>
+
+            <button class="btn-product" data-bs-toggle="modal" data-bs-target="#createModal">+ Add New Category</button>
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for category in category %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>
+                            <img src="{% if category.image %}{{category.image.url}}{% endif %}" class="product-thumb">
+                        </td>
+
+                        <td>{{category.name}}</td>
+
+                        <td class="actions">
+                            <a class="btn-edit" data-bs-toggle="modal"
+                                data-bs-target="#updateModal{{ category.id }}">Edit</a>
+                            <a class="btn-delete" data-bs-toggle="modal"
+                                data-bs-target="#deleteModal{{ category.id }}">Delete</a>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+        <button class="go-product-btn" onclick="window.location.href = '{% url 'product_list' %}' "> <- Go to Product
+                Lists </button>
+    </div>
+
+    <!--Create Modal -->
+    <div class="modal fade custom-modal" id="createModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered custom-dialog">
+            <div class="modal-content custom-content">
+                <form method="POST" action="{% url 'category_create' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="custom-header">
+                        <h5>Add New Category</h5>
+                        <button type="button" class="custom-close" data-bs-dismiss="modal"
+                            aria-label="Close">&times;</button>
+                    </div>
+                    <div class="custom-body">
+
+                        <div class="form-group">
+                            <label for="title" class="form-label">Name</label>
+                            <input type="text" id="title" name="title" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Image</label>
+                            <input type="file" class="form-control" name="image">
+                        </div>
+                    </div>
+                    <div class="custom-body">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Add</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Modal -->
+
+    {% for category in category %}
+    <div class="modal fade custom-modal" id="updateModal{{category.id}}" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered custom-dialog">
+            <div class="modal-content custom-content">
+                <form method="POST" action="{% url 'category_update' category.id %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="custom-header">
+                        <h5>Update Category</h5>
+                        <button type="button" class="custom-close" data-bs-dismiss="modal"
+                            aria-label="Close">&times;</button>
+                    </div>
+                    <div class="custom-body">
+
+                        <div class="form-group">
+                            <label for="title" class="form-label"></label>
+                            <input type="text" id="title" name="title" class="form-control" value="{{ category.name }}">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Image</label>
+                            {% if category.image %}
+                            <img src="{{ category.image.url }}" class="preview-img">
+                            {% endif %}
+                            <input type="file" name="image" class="form-control">
+                        </div>
+
+                    </div>
+                    <div class="custom-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Update</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {% endfor %}
+
+    <!-- Delete Modal -->
+    {% for category in category %}
+    <div class="modal fade custom-modal" id="deleteModal{{category.id}}" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered custom-dialog">
+            <div class="modal-content custom-content">
+                <form method="POST" action="{% url 'category_delete' category.id %}">
+                    {% csrf_token %}
+                    <div class="custom-header">
+                        <h5 class="modal-title" id="deleteModalLabel">Delete category</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="custom-body">
+
+                        Are you sure?? You want to delete {{category.name}}
+
+                    </div>
+                    <div class="custom-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {% endfor %}
+
+    {% endblock %}
+
+</body>

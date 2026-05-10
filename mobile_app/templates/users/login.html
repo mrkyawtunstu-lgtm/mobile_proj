@@ -1,0 +1,33 @@
+{% extends 'users/components/base.html' %}
+
+{% block title %} Login {% endblock %}
+
+{% block body %}
+
+<div class="login-page">
+    <div class="login-container">
+        <h1 class="login-header"> Login form</h1>
+        <form class="login" method="POST">
+            {% csrf_token %}
+            
+            <div class="login-group">
+                <input class="login-form" name="username" type="username" placeholder="username or email" required>
+            </div>
+            <div class="login-group">
+                <input class="login-form" name="password" type="password" placeholder="password" required>
+            </div>
+
+            <div class="login-group">
+                <button class="login-btn" type="submit">Login</button>
+            </div>
+
+            <div class="forgot-register">
+                <a href="{% url 'email_confirmation' %}">forgot password?</a>
+                <a href="{% url 'register' %}">create an account?</a>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

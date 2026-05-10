@@ -1,0 +1,47 @@
+<header class="main-header">
+    <div class="nav-container">
+
+        <!-- Logo -->
+        <div class="logo">
+            <a href="{% url 'shop' %}">
+                <img class="logo-img" src="/media/image/photo_2025-05-07_22-42-38.jpg" alt="lasting moment">
+            </a>
+
+        </div>
+
+        <!-- Middle -->
+        <div class="middle">
+            <form method="GET" action="{% url 'search' %}" class="search-form">
+                <input type="text" name="query" placeholder="Search products..." value="{{ query|default:'' }}"
+                    class="search-input">
+                <button type="submit" class="search-btn">🔍</button>
+            </form>
+
+            <div class="icon_item">
+                <a class="icon__link" href="{% url 'addtocart' %}">
+                    <i class="fa fa-shopping-cart"></i>
+                    {% if item_count > 0 %}
+                    <span class="cart_badge">{{item_count}}</span>
+                    {% endif %}
+                </a>
+            </div>
+        </div>
+
+        <!-- Right -->
+        <ul class="status">
+            {% if request.user.is_authenticated %}
+            <li class="auth-status">
+                <a class="auth-link" href="{% url 'logout' %}">Logout</a>
+            </li>
+            <li class="auth-status">
+                <a class="auth-link" href="{% url 'ChangePassword' %}">Change Password</a>
+            </li>
+            {% else %}
+            <li class="auth-status">
+                <a class="auth-link" href="{% url 'login' %}">Login</a>
+            </li>
+            {% endif %}
+        </ul>
+
+    </div>
+</header>
