@@ -7,6 +7,22 @@ def admin_only(user):
 
 Please avoid control s in order to protect template syntax error
 
+
+# Mobile Shop Django Project
+
+Features:
+- User Authentication
+- Cart System
+- OTP Password Reset
+- Product Detail Page
+- Responsive Design
+
+Tech Used:
+- Django
+- HTML
+- CSS
+- SQLite
+
 ------------------------------------------------------------------------------------------------------------------------------------------
                                                                                                                         Yours sincerely 
                                                                                                                         Kyaw Tun
